@@ -19,7 +19,6 @@ import AdminNewArtistCard from "./pages/admin/NewArtist";
 import Studios from "./pages/Studios.tsx";
 import Listen from "./pages/Listen.tsx";
 import StationMusic from "./pages/StationMusic.tsx";
-import GospelSundayPage from "./pages/GospelSundayPage.tsx";
 import Artists from "./pages/Artists.tsx";
 import HealingStories from "./pages/HealingStories.tsx";
 import ContactPage from "./pages/ContactPage.tsx";
@@ -52,7 +51,7 @@ const App = () => (
               <Route path="/studios" element={<Studios />} />
               <Route path="/listen" element={<Listen />} />
               <Route path="/station-music" element={<StationMusic />} />
-              <Route path="/gospel-sunday" element={<GospelSundayPage />} />
+              <Route path="/gospel-sunday" element={<Navigate to="/sunday" replace />} />
               <Route path="/artists" element={<Artists />} />
               <Route path="/healing-stories" element={<HealingStories />} />
               <Route path="/contact" element={<ContactPage />} />

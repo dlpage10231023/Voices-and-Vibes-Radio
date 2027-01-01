@@ -1,3 +1,4 @@
+import OptionalBackdrop from "./OptionalBackdrop";
 import { Link } from "react-router-dom";
 import { scheduleData, getCurrentDaySlug } from "@/data/scheduleData";
 
@@ -32,10 +33,19 @@ const WeeklySchedule = () => {
             <Link
               key={slug}
               to={`/${slug}`}
-              className={`block bg-card p-8 no-underline border-t-[3px] border-t-transparent transition-all duration-200 relative overflow-hidden group hover:bg-[#1e1e1e] hover:-translate-y-[3px] ${
+              className={`block bg-card p-8 no-underline border-t-[3px] border-t-transparent transition-all duration-200 relative isolate overflow-hidden group hover:bg-[#1e1e1e] hover:-translate-y-[3px] ${
                 isCoral ? 'hover:border-t-secondary' : 'hover:border-t-primary'
               }`}
             >
+              {slug === "sunday" && (
+                <OptionalBackdrop image="/backgrounds/gospel-sunday-stage.jpg" />
+              )}
+              {slug === "saturday" && (
+                <OptionalBackdrop
+                  image="/backgrounds/soul-saturday-still.jpg"
+                  video="/backgrounds/soul-saturday-loop.mp4"
+                />
+              )}
               {/* Today badge */}
               {isCurrent && (
                 <div className="absolute top-6 right-6 bg-secondary text-secondary-foreground text-[9px] tracking-[0.15em] uppercase px-2 py-[3px] font-bold">

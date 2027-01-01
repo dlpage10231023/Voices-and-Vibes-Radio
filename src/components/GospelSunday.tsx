@@ -2,6 +2,16 @@ import ListenLiveButton from "./ListenLiveButton";
 
 const CHURCH_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSe9fzcW5cJRshz47P-W0ZLdNeH1kZzxCeN-HshbEuJghrgIYQ/viewform?usp=dialog";
 
+export const FeatureYourChurch = () => (
+  <div className="bg-primary/[0.08] border border-primary/25 p-10 text-center">
+    <div className="inline-block bg-secondary text-secondary-foreground text-[10px] tracking-[0.2em] uppercase px-3 py-1 font-bold mb-4">100% Free</div>
+    <h3 className="font-montserrat text-[1.1rem] font-black uppercase tracking-[0.1em] text-foreground mb-2">Feature Your Church on Gospel Sunday</h3>
+    <p className="text-[13px] text-muted mb-6">Free global publicity for your congregation. Share your mission, ministries, and upcoming events with our worldwide audience.</p>
+    <a href={CHURCH_FORM_URL} target="_blank" rel="noopener noreferrer" className="bg-primary text-primary-foreground px-6 py-3.5 text-[12px] font-bold tracking-[0.12em] uppercase no-underline hover:brightness-110 transition-all inline-block">⛪ Submit Church Info</a>
+    <p className="text-muted text-[11px] mt-4">No cost. No strings attached. Partnership is completely free.</p>
+  </div>
+);
+
 const slots = [
   { time: "8–9 AM", title: "Morning Praise", desc: "Traditional gospel hymns and Sunday morning worship" },
   { time: "9–10 AM", title: "Contemporary Gospel", desc: "Modern gospel hits and worship anthems" },
@@ -48,13 +58,7 @@ const GospelSunday = () => {
             </div>
           </div>
 
-          <div className="bg-primary/[0.08] border border-primary/25 p-10 text-center">
-            <div className="inline-block bg-secondary text-secondary-foreground text-[10px] tracking-[0.2em] uppercase px-3 py-1 font-bold mb-4">100% Free</div>
-            <h3 className="font-montserrat text-[1.1rem] font-black uppercase tracking-[0.1em] text-foreground mb-2">Feature Your Church on Gospel Sunday</h3>
-            <p className="text-[13px] text-muted mb-6">Free global publicity for your congregation. Share your mission, ministries, and upcoming events with our worldwide audience.</p>
-            <a href={CHURCH_FORM_URL} target="_blank" rel="noopener noreferrer" className="bg-primary text-primary-foreground px-6 py-3.5 text-[12px] font-bold tracking-[0.12em] uppercase no-underline hover:brightness-110 transition-all inline-block">⛪ Submit Church Info</a>
-            <p className="text-muted text-[11px] mt-4">No cost. No strings attached. Partnership is completely free.</p>
-          </div>
+          <FeatureYourChurch />
         </div>
       </div>
     </section>

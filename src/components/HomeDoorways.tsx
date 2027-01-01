@@ -1,13 +1,14 @@
 import { Link } from "react-router-dom";
+import OptionalBackdrop from "./OptionalBackdrop";
 import { Music } from "lucide-react";
 import { useArtists } from "@/hooks/useArtists";
 
 const cardClass =
-  "bg-card border border-primary/15 p-8 flex flex-col justify-between gap-6 min-h-[230px] h-full";
+  "relative isolate overflow-hidden bg-gradient-to-br from-primary/45 to-muted/35 border border-primary/30 p-5 flex flex-col justify-between gap-4 min-h-[190px] h-full";
 const kickerClass =
   "text-[10px] tracking-[0.35em] uppercase text-primary mb-3 flex items-center gap-3";
 const headingClass =
-  "font-montserrat text-[clamp(1.4rem,2.4vw,1.9rem)] font-black text-foreground tracking-tight uppercase leading-tight";
+  "font-montserrat text-[clamp(1.2rem,2vw,1.5rem)] font-black text-foreground tracking-tight uppercase leading-tight";
 const scriptClass =
   "font-dancing text-[1.4em] font-bold normal-case text-secondary tracking-normal";
 const linkClass =
@@ -18,24 +19,8 @@ const HomeDoorways = () => {
   const featured = artists.filter((a) => a.is_active);
 
   return (
-    <section className="py-[70px] px-[5vw] bg-background">
+    <section className="py-[45px] px-[5vw] bg-background">
       <div className="max-w-[1100px] mx-auto flex flex-col gap-6">
-        {/* Gospel Sunday */}
-        <div id="gospel" className={`${cardClass} min-h-0 md:flex-row md:items-center`}>
-          <div>
-            <div className={kickerClass}>
-              <span className="block w-5 h-0.5 bg-primary" />
-              Every Sunday
-            </div>
-            <h2 className={headingClass}>
-              Gospel <span className={scriptClass}>Sunday</span>
-            </h2>
-          </div>
-          <Link to="/gospel-sunday" className={linkClass}>
-            Visit Gospel Sunday →
-          </Link>
-        </div>
-
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
           {/* Featured Artists */}
           <div id="artist-spotlight" className={cardClass}>
@@ -47,14 +32,14 @@ const HomeDoorways = () => {
               <h2 className={headingClass}>
                 Featured <span className={scriptClass}>Artists</span>
               </h2>
-              <div className="flex flex-wrap gap-5 mt-5">
+              <div className="flex flex-wrap gap-4 mt-3">
                 {featured.map((artist) => (
                   <Link
                     key={artist.id}
                     to="/new-artist"
                     className="flex flex-col items-center gap-2 no-underline group w-[84px]"
                   >
-                    <span className="w-16 h-16 rounded-full overflow-hidden border border-primary/40 group-hover:border-primary transition-colors flex items-center justify-center bg-primary/10">
+                    <span className="w-12 h-12 rounded-full overflow-hidden border border-primary/40 group-hover:border-primary transition-colors flex items-center justify-center bg-primary/10">
                       {artist.image_url ? (
                         <img
                           src={artist.image_url}
@@ -79,6 +64,7 @@ const HomeDoorways = () => {
 
           {/* Healing Stories */}
           <div id="books" className={cardClass}>
+            <OptionalBackdrop image="/backgrounds/healing-stories.jpg" />
             <div>
               <div className={kickerClass}>
                 <span className="block w-5 h-0.5 bg-primary" />

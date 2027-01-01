@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
+import { FeatureYourChurch } from "./GospelSunday";
 import gospelVideo from "@/assets/gospel-sunday-video.mp4.asset.json";
 
 const GospelSundayStudio = () => {
@@ -23,6 +24,10 @@ const GospelSundayStudio = () => {
               className="w-full max-h-[70vh] object-contain bg-black"
             />
           </div>
+        </div>
+
+        <div className="mb-12">
+          <FeatureYourChurch />
         </div>
 
         {/* Collapsible prompt generator */}

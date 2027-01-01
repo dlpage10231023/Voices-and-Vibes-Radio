@@ -7,7 +7,7 @@ const Navbar = () => {
   const navLinks = [
     { label: "About", href: "#about" },
     { label: "Schedule", href: "#schedule" },
-    { label: "Gospel Sunday", href: "/gospel-sunday" },
+    { label: "Gospel Sunday", href: "/sunday" },
     { label: "Books", href: "#books" },
     { label: "Contact", href: "/contact" },
   ];
