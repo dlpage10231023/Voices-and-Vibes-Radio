@@ -58,7 +58,7 @@ const PasswordGate = ({ onAuth }: { onAuth: () => void }) => {
     <div className="min-h-screen flex items-center justify-center" style={{ background: "#0a0a0a" }}>
       <div style={{ background: "#1a1a1a", border: "1px solid rgba(0,155,155,0.3)", padding: "2rem", maxWidth: 360, width: "100%" }}>
         <div className="font-montserrat font-bold text-[11px] tracking-[0.2em] uppercase mb-4" style={{ color: "#009B9B" }}>🔒 Admin Access</div>
-        <input type="password" value={pw} onChange={(e) => { setPw(e.target.value); setErr(null); }} onKeyDown={(e) => e.key === "Enter" && submit()} placeholder="Enter password" className="w-full font-montserrat text-[12px] text-white outline-none mb-3" style={{ background: "rgba(0,155,155,0.05)", border: `1px solid ${err ? "rgba(232,98,74,0.6)" : "rgba(0,155,155,0.2)"}`, padding: "10px 12px" }} />
+        <input type="password" aria-label="Admin password" autoComplete="current-password" value={pw} onChange={(e) => { setPw(e.target.value); setErr(null); }} onKeyDown={(e) => e.key === "Enter" && submit()} placeholder="Enter password" className="w-full font-montserrat text-[12px] text-white outline-none mb-3" style={{ background: "rgba(0,155,155,0.05)", border: `1px solid ${err ? "rgba(232,98,74,0.6)" : "rgba(0,155,155,0.2)"}`, padding: "10px 12px" }} />
         {err && <div className="font-montserrat text-[10px] mb-2" style={{ color: "#E8624A" }}>{err}</div>}
         <button onClick={submit} disabled={busy} className="w-full font-montserrat font-bold text-[11px] tracking-[0.15em] uppercase cursor-pointer disabled:opacity-40" style={{ background: "#009B9B", color: "#0a0a0a", border: "none", padding: "10px" }}>{busy ? "Checking…" : "Enter"}</button>
       </div>
