@@ -25,23 +25,62 @@ const clavePattern = [1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0];
 
 // Sound bar configs for scenes
 const soundBarsS1 = [
-  { h: 40, d: 0, c: "t" }, { h: 80, d: 0.1, c: "c" }, { h: 120, d: 0.2, c: "t" }, { h: 60, d: 0.3, c: "c" },
-  { h: 100, d: 0.4, c: "t" }, { h: 140, d: 0.5, c: "c" }, { h: 70, d: 0.6, c: "t" }, { h: 110, d: 0.7, c: "c" },
-  { h: 50, d: 0.8, c: "t" }, { h: 130, d: 0.9, c: "c" }, { h: 90, d: 1, c: "t" }, { h: 160, d: 1.1, c: "c" },
-  { h: 45, d: 1.2, c: "t" }, { h: 95, d: 1.3, c: "c" }, { h: 115, d: 1.4, c: "t" }, { h: 55, d: 1.5, c: "c" },
-  { h: 85, d: 1.6, c: "t" }, { h: 105, d: 1.7, c: "c" }, { h: 35, d: 1.8, c: "t" }, { h: 75, d: 1.9, c: "c" },
+  { h: 40, d: 0, c: "t" },
+  { h: 80, d: 0.1, c: "c" },
+  { h: 120, d: 0.2, c: "t" },
+  { h: 60, d: 0.3, c: "c" },
+  { h: 100, d: 0.4, c: "t" },
+  { h: 140, d: 0.5, c: "c" },
+  { h: 70, d: 0.6, c: "t" },
+  { h: 110, d: 0.7, c: "c" },
+  { h: 50, d: 0.8, c: "t" },
+  { h: 130, d: 0.9, c: "c" },
+  { h: 90, d: 1, c: "t" },
+  { h: 160, d: 1.1, c: "c" },
+  { h: 45, d: 1.2, c: "t" },
+  { h: 95, d: 1.3, c: "c" },
+  { h: 115, d: 1.4, c: "t" },
+  { h: 55, d: 1.5, c: "c" },
+  { h: 85, d: 1.6, c: "t" },
+  { h: 105, d: 1.7, c: "c" },
+  { h: 35, d: 1.8, c: "t" },
+  { h: 75, d: 1.9, c: "c" },
 ];
 const soundBarsS2 = [
-  { h: 60, d: 0, c: "t" }, { h: 100, d: 0.15, c: "c" }, { h: 140, d: 0.3, c: "t" }, { h: 80, d: 0.45, c: "c" },
-  { h: 120, d: 0.6, c: "t" }, { h: 160, d: 0.75, c: "c" }, { h: 90, d: 0.9, c: "t" }, { h: 130, d: 1.05, c: "c" },
-  { h: 70, d: 1.2, c: "t" }, { h: 150, d: 1.35, c: "c" }, { h: 110, d: 1.5, c: "t" }, { h: 50, d: 1.65, c: "c" },
-  { h: 95, d: 1.8, c: "t" }, { h: 115, d: 1.95, c: "c" }, { h: 55, d: 2.1, c: "t" }, { h: 85, d: 2.25, c: "c" },
+  { h: 60, d: 0, c: "t" },
+  { h: 100, d: 0.15, c: "c" },
+  { h: 140, d: 0.3, c: "t" },
+  { h: 80, d: 0.45, c: "c" },
+  { h: 120, d: 0.6, c: "t" },
+  { h: 160, d: 0.75, c: "c" },
+  { h: 90, d: 0.9, c: "t" },
+  { h: 130, d: 1.05, c: "c" },
+  { h: 70, d: 1.2, c: "t" },
+  { h: 150, d: 1.35, c: "c" },
+  { h: 110, d: 1.5, c: "t" },
+  { h: 50, d: 1.65, c: "c" },
+  { h: 95, d: 1.8, c: "t" },
+  { h: 115, d: 1.95, c: "c" },
+  { h: 55, d: 2.1, c: "t" },
+  { h: 85, d: 2.25, c: "c" },
 ];
 const soundBarsS8 = [
-  { h: 80, d: 0, c: "t" }, { h: 120, d: 0.1, c: "c" }, { h: 160, d: 0.2, c: "t" }, { h: 90, d: 0.3, c: "c" },
-  { h: 140, d: 0.4, c: "t" }, { h: 100, d: 0.5, c: "c" }, { h: 170, d: 0.6, c: "t" }, { h: 110, d: 0.7, c: "c" },
-  { h: 60, d: 0.8, c: "t" }, { h: 150, d: 0.9, c: "c" }, { h: 130, d: 1, c: "t" }, { h: 70, d: 1.1, c: "c" },
-  { h: 115, d: 1.2, c: "t" }, { h: 145, d: 1.3, c: "c" }, { h: 55, d: 1.4, c: "t" }, { h: 95, d: 1.5, c: "c" },
+  { h: 80, d: 0, c: "t" },
+  { h: 120, d: 0.1, c: "c" },
+  { h: 160, d: 0.2, c: "t" },
+  { h: 90, d: 0.3, c: "c" },
+  { h: 140, d: 0.4, c: "t" },
+  { h: 100, d: 0.5, c: "c" },
+  { h: 170, d: 0.6, c: "t" },
+  { h: 110, d: 0.7, c: "c" },
+  { h: 60, d: 0.8, c: "t" },
+  { h: 150, d: 0.9, c: "c" },
+  { h: 130, d: 1, c: "t" },
+  { h: 70, d: 1.1, c: "c" },
+  { h: 115, d: 1.2, c: "t" },
+  { h: 145, d: 1.3, c: "c" },
+  { h: 55, d: 1.4, c: "t" },
+  { h: 95, d: 1.5, c: "c" },
 ];
 
 const SoundBars = ({ bars }: { bars: typeof soundBarsS1 }) => (
@@ -73,9 +112,7 @@ const DividerLine = ({ className = "" }: { className?: string }) => (
   <div className={`splash-divider-line ${className}`} />
 );
 
-const HLine = ({ className = "" }: { className?: string }) => (
-  <div className={`splash-h-line ${className}`} />
-);
+const HLine = ({ className = "" }: { className?: string }) => <div className={`splash-h-line ${className}`} />;
 
 const ActiveBars = () => (
   <div className="splash-bars-active">
@@ -115,9 +152,15 @@ const Splash = () => {
   const isPlayingRef = useRef(true);
 
   // Keep refs in sync
-  useEffect(() => { currentSceneRef.current = currentScene; }, [currentScene]);
-  useEffect(() => { isPlayingRef.current = isPlaying; }, [isPlaying]);
-  useEffect(() => { musicPlayingRef.current = musicPlaying; }, [musicPlaying]);
+  useEffect(() => {
+    currentSceneRef.current = currentScene;
+  }, [currentScene]);
+  useEffect(() => {
+    isPlayingRef.current = isPlaying;
+  }, [isPlaying]);
+  useEffect(() => {
+    musicPlayingRef.current = musicPlaying;
+  }, [musicPlaying]);
 
   const clearTimers = useCallback(() => {
     if (timerRef.current) clearTimeout(timerRef.current);
@@ -155,30 +198,33 @@ const Splash = () => {
     reverbRef.current = convolver;
   }, []);
 
-  const makeOsc = useCallback((freq: number, type: OscillatorType, startT: number, dur: number, gainVal: number, detune = 0) => {
-    const ctx = audioCtxRef.current!;
-    const mg = masterGainRef.current!;
-    const osc = ctx.createOscillator();
-    const g = ctx.createGain();
-    osc.type = type;
-    osc.frequency.value = freq;
-    osc.detune.value = detune;
-    osc.connect(g);
-    g.connect(mg);
-    if (reverbRef.current) {
-      const rSend = ctx.createGain();
-      rSend.gain.value = 0.3;
-      osc.connect(rSend);
-      rSend.connect(reverbRef.current);
-    }
-    g.gain.setValueAtTime(0, startT);
-    g.gain.linearRampToValueAtTime(gainVal, startT + 0.04);
-    g.gain.exponentialRampToValueAtTime(gainVal * 0.6, startT + dur * 0.5);
-    g.gain.exponentialRampToValueAtTime(0.0001, startT + dur);
-    osc.start(startT);
-    osc.stop(startT + dur + 0.1);
-    scheduledNodesRef.current.push(osc, g);
-  }, []);
+  const makeOsc = useCallback(
+    (freq: number, type: OscillatorType, startT: number, dur: number, gainVal: number, detune = 0) => {
+      const ctx = audioCtxRef.current!;
+      const mg = masterGainRef.current!;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      osc.detune.value = detune;
+      osc.connect(g);
+      g.connect(mg);
+      if (reverbRef.current) {
+        const rSend = ctx.createGain();
+        rSend.gain.value = 0.3;
+        osc.connect(rSend);
+        rSend.connect(reverbRef.current);
+      }
+      g.gain.setValueAtTime(0, startT);
+      g.gain.linearRampToValueAtTime(gainVal, startT + 0.04);
+      g.gain.exponentialRampToValueAtTime(gainVal * 0.6, startT + dur * 0.5);
+      g.gain.exponentialRampToValueAtTime(0.0001, startT + dur);
+      osc.start(startT);
+      osc.stop(startT + dur + 0.1);
+      scheduledNodesRef.current.push(osc, g);
+    },
+    [],
+  );
 
   const makeNoise = useCallback((startT: number, dur: number, gainVal: number, filterFreq: number) => {
     const ctx = audioCtxRef.current!;
@@ -203,45 +249,54 @@ const Splash = () => {
     scheduledNodesRef.current.push(src, g);
   }, []);
 
-  const makeBass = useCallback((freq: number, startT: number, dur: number) => {
-    makeOsc(freq, "sine", startT, dur, 0.35);
-    makeOsc(freq * 2, "triangle", startT, dur * 0.3, 0.06);
-  }, [makeOsc]);
+  const makeBass = useCallback(
+    (freq: number, startT: number, dur: number) => {
+      makeOsc(freq, "sine", startT, dur, 0.35);
+      makeOsc(freq * 2, "triangle", startT, dur * 0.3, 0.06);
+    },
+    [makeOsc],
+  );
 
-  const playChord = useCallback((chordIdx: number, startT: number, dur: number) => {
-    const notes = chords[chordIdx % chords.length];
-    notes.forEach((freq, i) => {
-      const strum = i * 0.018;
-      makeOsc(freq, "sine", startT + strum, dur, 0.045);
-      makeOsc(freq, "triangle", startT + strum, dur, 0.02, -3);
-    });
-    makeOsc(notes[0] / 2, "sine", startT, dur, 0.06);
-  }, [makeOsc]);
-
-  const scheduleBar = useCallback((barStart: number, barNum: number) => {
-    const sixteenth = BEAT / 4;
-    const chordIdx = barNum % chords.length;
-    playChord(chordIdx, barStart, BEAT * 4 * 0.92);
-    makeBass(bassNotes[chordIdx], barStart, BEAT * 0.7);
-    makeBass(bassNotes[chordIdx], barStart + BEAT * 1.5, BEAT * 0.4);
-    makeBass(bassNotes[chordIdx] * 1.125, barStart + BEAT * 2.5, BEAT * 0.5);
-    makeBass(bassNotes[chordIdx], barStart + BEAT * 3, BEAT * 0.6);
-    for (let s = 0; s < 16; s++) {
-      const t = barStart + s * sixteenth;
-      if (kickPattern[s]) makeNoise(t, 0.18, 0.55, 80);
-      if (snarePattern[s]) makeNoise(t, 0.12, 0.3, 300);
-      if (hihatPattern[s]) makeNoise(t, 0.04, 0.09, 5800);
-      if (clavePattern[s]) makeNoise(t, 0.06, 0.18, 1200);
-    }
-    if (barNum % 2 === 0) {
-      const penta = [chords[chordIdx][0], chords[chordIdx][1], chords[chordIdx][2], chords[chordIdx][4]];
-      const phrase = [0, 2, 1, 3, 2, 1, 0, 2];
-      phrase.forEach((noteIdx, i) => {
-        const mT = barStart + i * BEAT * 0.5 + BEAT * 0.25;
-        makeOsc(penta[noteIdx % penta.length], "sine", mT, BEAT * 0.38, 0.028);
+  const playChord = useCallback(
+    (chordIdx: number, startT: number, dur: number) => {
+      const notes = chords[chordIdx % chords.length];
+      notes.forEach((freq, i) => {
+        const strum = i * 0.018;
+        makeOsc(freq, "sine", startT + strum, dur, 0.045);
+        makeOsc(freq, "triangle", startT + strum, dur, 0.02, -3);
       });
-    }
-  }, [playChord, makeBass, makeNoise, makeOsc]);
+      makeOsc(notes[0] / 2, "sine", startT, dur, 0.06);
+    },
+    [makeOsc],
+  );
+
+  const scheduleBar = useCallback(
+    (barStart: number, barNum: number) => {
+      const sixteenth = BEAT / 4;
+      const chordIdx = barNum % chords.length;
+      playChord(chordIdx, barStart, BEAT * 4 * 0.92);
+      makeBass(bassNotes[chordIdx], barStart, BEAT * 0.7);
+      makeBass(bassNotes[chordIdx], barStart + BEAT * 1.5, BEAT * 0.4);
+      makeBass(bassNotes[chordIdx] * 1.125, barStart + BEAT * 2.5, BEAT * 0.5);
+      makeBass(bassNotes[chordIdx], barStart + BEAT * 3, BEAT * 0.6);
+      for (let s = 0; s < 16; s++) {
+        const t = barStart + s * sixteenth;
+        if (kickPattern[s]) makeNoise(t, 0.18, 0.55, 80);
+        if (snarePattern[s]) makeNoise(t, 0.12, 0.3, 300);
+        if (hihatPattern[s]) makeNoise(t, 0.04, 0.09, 5800);
+        if (clavePattern[s]) makeNoise(t, 0.06, 0.18, 1200);
+      }
+      if (barNum % 2 === 0) {
+        const penta = [chords[chordIdx][0], chords[chordIdx][1], chords[chordIdx][2], chords[chordIdx][4]];
+        const phrase = [0, 2, 1, 3, 2, 1, 0, 2];
+        phrase.forEach((noteIdx, i) => {
+          const mT = barStart + i * BEAT * 0.5 + BEAT * 0.25;
+          makeOsc(penta[noteIdx % penta.length], "sine", mT, BEAT * 0.38, 0.028);
+        });
+      }
+    },
+    [playChord, makeBass, makeNoise, makeOsc],
+  );
 
   const scheduleMusic = useCallback(() => {
     if (!musicPlayingRef.current || !audioCtxRef.current) return;
@@ -310,31 +365,34 @@ const Splash = () => {
     }
   }, []);
 
-  const startProgress = useCallback((sceneIdx: number) => {
-    clearTimers();
-    const dur = SCENE_DURATIONS[sceneIdx];
-    progressStartRef.current = Date.now();
-    setProgress(0);
-    progressTimerRef.current = window.setInterval(() => {
-      const elapsed = Date.now() - (progressStartRef.current || 0);
-      const pct = Math.min((elapsed / dur) * 100, 100);
-      setProgress(pct);
-    }, 50);
-    timerRef.current = window.setTimeout(() => {
-      if (progressTimerRef.current) clearInterval(progressTimerRef.current);
-      if (isPlayingRef.current) {
-        if (sceneIdx < TOTAL_SCENES - 1) {
-          const next = sceneIdx + 1;
-          setCurrentScene(next);
-          setAnimKey((k) => k + 1);
-        } else {
-          setProgress(100);
-          setIsPlaying(false);
-          setPromoEnded(true);
+  const startProgress = useCallback(
+    (sceneIdx: number) => {
+      clearTimers();
+      const dur = SCENE_DURATIONS[sceneIdx];
+      progressStartRef.current = Date.now();
+      setProgress(0);
+      progressTimerRef.current = window.setInterval(() => {
+        const elapsed = Date.now() - (progressStartRef.current || 0);
+        const pct = Math.min((elapsed / dur) * 100, 100);
+        setProgress(pct);
+      }, 50);
+      timerRef.current = window.setTimeout(() => {
+        if (progressTimerRef.current) clearInterval(progressTimerRef.current);
+        if (isPlayingRef.current) {
+          if (sceneIdx < TOTAL_SCENES - 1) {
+            const next = sceneIdx + 1;
+            setCurrentScene(next);
+            setAnimKey((k) => k + 1);
+          } else {
+            setProgress(100);
+            setIsPlaying(false);
+            setPromoEnded(true);
+          }
         }
-      }
-    }, dur);
-  }, [clearTimers]);
+      }, dur);
+    },
+    [clearTimers],
+  );
 
   // Auto-advance on scene change
   useEffect(() => {
@@ -390,13 +448,16 @@ const Splash = () => {
     setPromoEnded(false);
   }, [clearTimers]);
 
-  const goTo = useCallback((idx: number) => {
-    clearTimers();
-    setCurrentScene(idx);
-    setAnimKey((k) => k + 1);
-    setIsPlaying(true);
-    setPromoEnded(false);
-  }, [clearTimers]);
+  const goTo = useCallback(
+    (idx: number) => {
+      clearTimers();
+      setCurrentScene(idx);
+      setAnimKey((k) => k + 1);
+      setIsPlaying(true);
+      setPromoEnded(false);
+    },
+    [clearTimers],
+  );
 
   const togglePlay = useCallback(() => {
     if (isPlaying) {
@@ -425,10 +486,7 @@ const Splash = () => {
       <style>{splashCSS}</style>
 
       {/* Skip / Enter Button */}
-      <button
-        className={`splash-skip-btn ${promoEnded ? "splash-skip-enter" : ""}`}
-        onClick={enterSite}
-      >
+      <button className={`splash-skip-btn ${promoEnded ? "splash-skip-enter" : ""}`} onClick={enterSite}>
         {promoEnded ? "✦ Enter Site →" : "Skip Intro →"}
       </button>
 
@@ -456,9 +514,13 @@ const Splash = () => {
           <div className="splash-scene-center">
             <div className={`splash-label ${ac("splash-anim-fadein splash-d1")}`}>Est. January 2026 · Houston, TX</div>
             <div className={`splash-script-title ${ac("splash-anim-fadeup splash-d2")}`}>Voices &</div>
-            <div className={`splash-script-title ${ac("splash-anim-fadeup splash-d3")}`}><span className="splash-teal">Vibes</span></div>
+            <div className={`splash-script-title ${ac("splash-anim-fadeup splash-d3")}`}>
+              <span className="splash-teal">Vibes</span>
+            </div>
             <DividerLine className={ac("splash-anim-fadein splash-d4")} />
-            <div className={`splash-italic-title ${ac("splash-anim-fadein splash-d5")}`}>Healing Conversations & Restorative Jazz</div>
+            <div className={`splash-italic-title ${ac("splash-anim-fadein splash-d5")}`}>
+              Healing Conversations & Restorative Jazz
+            </div>
           </div>
           <Watermark />
         </div>
@@ -470,10 +532,19 @@ const Splash = () => {
           <Vignette />
           <div className="splash-scene-center">
             <div className={`splash-label splash-label-coral ${ac("splash-anim-fadein splash-d1")}`}>Our Mission</div>
-            <div className={`splash-mono-title ${ac("splash-anim-fadeup splash-d2")}`}>Where <span className="splash-teal">Conversations</span></div>
-            <div className={`splash-mono-title ${ac("splash-anim-fadeup splash-d3")}`}>Meet <span className="splash-coral">Jazz</span></div>
+            <div className={`splash-mono-title ${ac("splash-anim-fadeup splash-d2")}`}>
+              Where <span className="splash-teal">Conversations</span>
+            </div>
+            <div className={`splash-mono-title ${ac("splash-anim-fadeup splash-d3")}`}>
+              Meet <span className="splash-coral">Jazz</span>
+            </div>
             <HLine className={ac("splash-anim-fadein splash-d4")} />
-            <div className={`splash-mono-title ${ac("splash-anim-fadeup splash-d5")}`} style={{ fontSize: "clamp(1.2rem,3.5vw,2.5rem)" }}>Faith Meets <span className="splash-teal">Healing</span></div>
+            <div
+              className={`splash-mono-title ${ac("splash-anim-fadeup splash-d5")}`}
+              style={{ fontSize: "clamp(1.2rem,3.5vw,2.5rem)" }}
+            >
+              Faith Meets <span className="splash-teal">Healing</span>
+            </div>
           </div>
           <Watermark />
         </div>
@@ -487,12 +558,24 @@ const Splash = () => {
             <div className={`splash-live-badge ${ac("splash-anim-scalein splash-d1")}`}>
               <span className="splash-live-dot" /> Live Now
             </div>
-            <div className={`splash-script-title ${ac("splash-anim-fadeup splash-d2")}`} style={{ fontSize: "clamp(3rem,9vw,7rem)" }}>Streaming</div>
-            <div className={`splash-mono-title ${ac("splash-anim-fadeup splash-d3")}`} style={{ color: "#009B9B", fontSize: "clamp(2rem,6vw,5rem)" }}>24/7</div>
+            <div
+              className={`splash-script-title ${ac("splash-anim-fadeup splash-d2")}`}
+              style={{ fontSize: "clamp(3rem,9vw,7rem)" }}
+            >
+              Streaming
+            </div>
+            <div
+              className={`splash-mono-title ${ac("splash-anim-fadeup splash-d3")}`}
+              style={{ color: "#009B9B", fontSize: "clamp(2rem,6vw,5rem)" }}
+            >
+              24/7
+            </div>
             <div className={ac("splash-anim-fadein splash-d4")} style={{ marginTop: "1rem" }}>
               <ActiveBars />
             </div>
-            <div className={`splash-body-text ${ac("splash-anim-fadein splash-d5")}`} style={{ marginTop: "1.5rem" }}>Streaming worldwide · voicesandvibesradio.com</div>
+            <div className={`splash-body-text ${ac("splash-anim-fadein splash-d5")}`} style={{ marginTop: "1.5rem" }}>
+              Streaming worldwide · voicesandvibesradio.com
+            </div>
           </div>
           <Watermark />
         </div>
@@ -504,15 +587,46 @@ const Splash = () => {
           <Vignette />
           <div className="splash-scene-center">
             <div className={`splash-label ${ac("splash-anim-fadein splash-d1")}`}>7 Days · 7 Themes</div>
-            <div className={`splash-script-title ${ac("splash-anim-fadeup splash-d2")}`} style={{ fontSize: "clamp(2.5rem,7vw,5.5rem)" }}>Your Healing Journey</div>
+            <div
+              className={`splash-script-title ${ac("splash-anim-fadeup splash-d2")}`}
+              style={{ fontSize: "clamp(2.5rem,7vw,5.5rem)" }}
+            >
+              Your Healing Journey
+            </div>
             <div className="splash-theme-grid">
-              <div className={`splash-theme-card ${ac("splash-anim-fadeup splash-d2")}`}><div className="splash-day">Sun</div><div className="splash-theme-name">Gospel Sunday</div></div>
-              <div className={`splash-theme-card ${ac("splash-anim-fadeup splash-d3")}`}><div className="splash-day">Mon</div><div className="splash-theme-name">Mindful Monday</div></div>
-              <div className={`splash-theme-card ${ac("splash-anim-fadeup splash-d3")}`}><div className="splash-day">Tue</div><div className="splash-theme-name">Healing Tuesday</div></div>
-              <div className={`splash-theme-card ${ac("splash-anim-fadeup splash-d4")}`}><div className="splash-day">Wed</div><div className="splash-theme-name">Connection Wed</div></div>
-              <div className={`splash-theme-card ${ac("splash-anim-fadeup splash-d4")}`}><div className="splash-day">Thu</div><div className="splash-theme-name">Purpose Thursday</div></div>
-              <div className={`splash-theme-card ${ac("splash-anim-fadeup splash-d5")}`} style={{ borderColor: "rgba(232,98,74,0.3)", background: "rgba(232,98,74,0.07)" }}><div className="splash-day" style={{ color: "#E8624A" }}>Fri</div><div className="splash-theme-name">Freedom Friday</div></div>
-              <div className={`splash-theme-card ${ac("splash-anim-fadeup splash-d5")}`}><div className="splash-day">Sat</div><div className="splash-theme-name">Soul Saturday</div></div>
+              <div className={`splash-theme-card ${ac("splash-anim-fadeup splash-d2")}`}>
+                <div className="splash-day">Sun</div>
+                <div className="splash-theme-name">Gospel Sunday</div>
+              </div>
+              <div className={`splash-theme-card ${ac("splash-anim-fadeup splash-d3")}`}>
+                <div className="splash-day">Mon</div>
+                <div className="splash-theme-name">Mindful Monday</div>
+              </div>
+              <div className={`splash-theme-card ${ac("splash-anim-fadeup splash-d3")}`}>
+                <div className="splash-day">Tue</div>
+                <div className="splash-theme-name">Healing Tuesday</div>
+              </div>
+              <div className={`splash-theme-card ${ac("splash-anim-fadeup splash-d4")}`}>
+                <div className="splash-day">Wed</div>
+                <div className="splash-theme-name">Connection Wed</div>
+              </div>
+              <div className={`splash-theme-card ${ac("splash-anim-fadeup splash-d4")}`}>
+                <div className="splash-day">Thu</div>
+                <div className="splash-theme-name">Purpose Thursday</div>
+              </div>
+              <div
+                className={`splash-theme-card ${ac("splash-anim-fadeup splash-d5")}`}
+                style={{ borderColor: "rgba(232,98,74,0.3)", background: "rgba(232,98,74,0.07)" }}
+              >
+                <div className="splash-day" style={{ color: "#E8624A" }}>
+                  Fri
+                </div>
+                <div className="splash-theme-name">Freedom Friday</div>
+              </div>
+              <div className={`splash-theme-card ${ac("splash-anim-fadeup splash-d5")}`}>
+                <div className="splash-day">Sat</div>
+                <div className="splash-theme-name">Soul Saturday</div>
+              </div>
             </div>
           </div>
           <Watermark />
@@ -525,10 +639,24 @@ const Splash = () => {
           <Vignette />
           <div className="splash-scene-center">
             <div className={`splash-label splash-label-coral ${ac("splash-anim-fadein splash-d1")}`}>Every Sunday</div>
-            <div className={`splash-script-title ${ac("splash-anim-fadeup splash-d2")}`} style={{ color: "#fff", fontSize: "clamp(2rem,6vw,5rem)" }}>Gospel</div>
-            <div className={`splash-script-title ${ac("splash-anim-fadeup splash-d3")}`} style={{ fontSize: "clamp(3rem,9vw,7rem)" }}>Sunday</div>
+            <div
+              className={`splash-script-title ${ac("splash-anim-fadeup splash-d2")}`}
+              style={{ color: "#fff", fontSize: "clamp(2rem,6vw,5rem)" }}
+            >
+              Gospel
+            </div>
+            <div
+              className={`splash-script-title ${ac("splash-anim-fadeup splash-d3")}`}
+              style={{ fontSize: "clamp(3rem,9vw,7rem)" }}
+            >
+              Sunday
+            </div>
             <DividerLine className={ac("splash-anim-fadein splash-d4")} />
-            <div className={`splash-body-text ${ac("splash-anim-fadein splash-d5")}`}>Church spotlights · Gospel music · Faith-based healing<br />Featuring congregations from around the world</div>
+            <div className={`splash-body-text ${ac("splash-anim-fadein splash-d5")}`}>
+              Church spotlights · Gospel music · Faith-based healing
+              <br />
+              Featuring congregations from around the world
+            </div>
             <div className={ac("splash-anim-fadeup splash-d6")} style={{ marginTop: "1.5rem" }}>
               <span className="splash-pill splash-pill-coral">100% Free Church Spotlight</span>
             </div>
@@ -543,11 +671,28 @@ const Splash = () => {
           <Vignette />
           <div className="splash-scene-center">
             <div className={`splash-label ${ac("splash-anim-fadein splash-d1")}`}>Your Host</div>
-            <div className={`splash-italic-title ${ac("splash-anim-slideleft splash-d2")}`} style={{ fontSize: "clamp(1rem,2.5vw,1.5rem)", color: "#009B9B", marginBottom: "0.5rem" }}>Licensed Professional Counselor · LPC, NCC</div>
-            <div className={`splash-script-title ${ac("splash-anim-fadeup splash-d3")}`} style={{ fontSize: "clamp(3rem,9vw,7rem)", color: "#fff" }}>Doreatha</div>
-            <div className={`splash-script-title ${ac("splash-anim-fadeup splash-d4")}`} style={{ fontSize: "clamp(3rem,9vw,7rem)" }}>Page</div>
+            <div
+              className={`splash-italic-title ${ac("splash-anim-slideleft splash-d2")}`}
+              style={{ fontSize: "clamp(1rem,2.5vw,1.5rem)", color: "#009B9B", marginBottom: "0.5rem" }}
+            >
+              Licensed Professional Counselor · LPC, NCC
+            </div>
+            <div
+              className={`splash-script-title ${ac("splash-anim-fadeup splash-d3")}`}
+              style={{ fontSize: "clamp(3rem,9vw,7rem)", color: "#fff" }}
+            >
+              Doreatha
+            </div>
+            <div
+              className={`splash-script-title ${ac("splash-anim-fadeup splash-d4")}`}
+              style={{ fontSize: "clamp(3rem,9vw,7rem)" }}
+            >
+              Page
+            </div>
             <HLine className={ac("splash-anim-fadein splash-d5")} />
-            <div className={`splash-body-text ${ac("splash-anim-fadein splash-d5")}`}>Rooted In Hope Therapy · Houston, Texas</div>
+            <div className={`splash-body-text ${ac("splash-anim-fadein splash-d5")}`}>
+              Rooted In Hope Therapy · Houston, Texas
+            </div>
           </div>
           <Watermark />
         </div>
@@ -574,7 +719,7 @@ const Splash = () => {
               objectFit: "cover",
               zIndex: 0,
               filter: "brightness(0.45)",
-              animation: musicPlaying ? "vinylSpin 12s linear infinite" : "none",
+              animation: "splashVinylSpin 12s linear infinite",
             }}
           />
 
@@ -583,7 +728,8 @@ const Splash = () => {
             style={{
               position: "absolute",
               inset: 0,
-              background: "radial-gradient(ellipse 70% 70% at 50% 50%, rgba(8,12,12,0.5) 0%, rgba(8,12,12,0.75) 55%, rgba(8,12,12,0.92) 100%)",
+              background:
+                "radial-gradient(ellipse 70% 70% at 50% 50%, rgba(8,12,12,0.5) 0%, rgba(8,12,12,0.75) 55%, rgba(8,12,12,0.92) 100%)",
               pointerEvents: "none",
               zIndex: 1,
             }}
@@ -606,12 +752,26 @@ const Splash = () => {
           />
 
           <div className="splash-scene-center" style={{ zIndex: 10 }}>
-            <div className={`splash-mono-title splash-finale-title ${ac("splash-anim-fadeup splash-d2")}`}>Voices & <span className="splash-coral">Vibes</span></div>
-            <div className={`splash-mono-title splash-finale-title ${ac("splash-anim-fadeup splash-d3")}`} style={{ fontSize: "clamp(1rem,3vw,2.2rem)", color: "#009B9B", letterSpacing: "0.2em" }}>RADIO</div>
+            <div className={`splash-mono-title splash-finale-title ${ac("splash-anim-fadeup splash-d2")}`}>
+              Voices & <span className="splash-coral">Vibes</span>
+            </div>
+            <div
+              className={`splash-mono-title splash-finale-title ${ac("splash-anim-fadeup splash-d3")}`}
+              style={{ fontSize: "clamp(1rem,3vw,2.2rem)", color: "#009B9B", letterSpacing: "0.2em" }}
+            >
+              RADIO
+            </div>
             <DividerLine className={ac("splash-anim-fadein splash-d4")} />
-            <div className={`splash-body-text ${ac("splash-anim-fadein splash-d5")}`}>Healing Conversations & Restorative Jazz · 24/7 Worldwide</div>
-            <div className={ac("splash-anim-fadeup splash-d6")} style={{ marginTop: "2rem", display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
-              <button className="splash-enter-site-btn" onClick={enterSite}>Enter Site →</button>
+            <div className={`splash-body-text ${ac("splash-anim-fadein splash-d5")}`}>
+              Healing Conversations & Restorative Jazz · 24/7 Worldwide
+            </div>
+            <div
+              className={ac("splash-anim-fadeup splash-d6")}
+              style={{ marginTop: "2rem", display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}
+            >
+              <button className="splash-enter-site-btn" onClick={enterSite}>
+                Enter Site →
+              </button>
             </div>
           </div>
           <Watermark />
@@ -631,10 +791,18 @@ const Splash = () => {
 
         {/* Controls */}
         <div className="splash-controls">
-          <button className="splash-ctrl-btn" onClick={goToPrev}>← Prev</button>
-          <button className="splash-play-pause" onClick={togglePlay}>{getPlayLabel()}</button>
-          <span className="splash-scene-counter">{currentScene + 1} / {TOTAL_SCENES}</span>
-          <button className="splash-ctrl-btn splash-ctrl-coral" onClick={goToNext}>Next →</button>
+          <button className="splash-ctrl-btn" onClick={goToPrev}>
+            ← Prev
+          </button>
+          <button className="splash-play-pause" onClick={togglePlay}>
+            {getPlayLabel()}
+          </button>
+          <span className="splash-scene-counter">
+            {currentScene + 1} / {TOTAL_SCENES}
+          </span>
+          <button className="splash-ctrl-btn splash-ctrl-coral" onClick={goToNext}>
+            Next →
+          </button>
           <button
             className="splash-ctrl-btn"
             onClick={toggleMusic}
@@ -754,7 +922,7 @@ const splashCSS = `
 .splash-bar-t { background: linear-gradient(to top, #007A7A, #00C4C4); }
 .splash-bar-c { background: linear-gradient(to top, #c04030, #F07A62); }
 @keyframes splashBarAnim { 0% { height: 8px } 100% { height: 55px } }
-@keyframes vinylSpin { from { transform: translate(-50%, -50%) rotate(0deg) } to { transform: translate(-50%, -50%) rotate(360deg) } }
+@keyframes splashVinylSpin { from { transform: translate(-50%, -50%) rotate(0deg) } to { transform: translate(-50%, -50%) rotate(360deg) } }
 
 /* Text animations */
 @keyframes splashFadeUp { from { opacity: 0; transform: translateY(30px) } to { opacity: 1; transform: translateY(0) } }
