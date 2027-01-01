@@ -6,6 +6,6 @@
 
 ## Selected Spotlight security issue
 - [x] Prepare server-verified Spotlight admin access without changing other admin areas.
-- [ ] Verify the new password opens Spotlight admin; awaiting the owner's sign-in.
-- [ ] Publish the updated Spotlight admin page; awaiting owner confirmation.
-- [ ] Remove direct public Spotlight writes after publication and sign-in confirmation, then verify access rules and mark the selected finding fixed.
+- [x] Verify the new password opens Spotlight admin; confirmed by the owner.
+- [x] Publish the updated Spotlight admin page; verified on the custom domain.
+- [x] Remove direct public Spotlight writes; verify public write rejection and published-track reads, and confirm the selected finding is resolved.
