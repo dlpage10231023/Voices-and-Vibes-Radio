@@ -29,6 +29,7 @@ export type Database = {
           updated_at: string | null
           year: string | null
         }
+        ComputedFields: never
         Insert: {
           album?: string | null
           artist?: string | null
@@ -69,6 +70,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           audio_url?: string | null
           created_at?: string
@@ -104,6 +106,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           album_art_url?: string | null
           album_name?: string | null
@@ -151,6 +154,7 @@ export type Database = {
           track_title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           artist_name?: string
           audio_url?: string | null
