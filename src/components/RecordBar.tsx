@@ -12,7 +12,7 @@ const CHANNELS = [
   { id: "08", label: "New", name: "Trap Jazz Fusion", desc: "Urban · Jazz · Powerful", bpm: 108 },
 ];
 
-const RecordBar = () => {
+const RecordBar = ({ inline = false }: { inline?: boolean }) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [activeChannel, setActiveChannel] = useState(2);
   // showChannels state removed — channels are always visible
@@ -196,10 +196,11 @@ const RecordBar = () => {
 
   return (
     <div
-      className="fixed left-0 right-0 z-[199] flex items-center overflow-hidden"
+      className={`${inline ? "relative w-full flex-wrap justify-center gap-y-3 pb-3 md:pb-0" : "fixed left-0 right-0 z-[199]"} flex items-center overflow-hidden`}
       style={{
-        top: 66,
-        height: 100,
+        top: inline ? undefined : 52,
+        height: inline ? undefined : 100,
+        minHeight: 100,
         background: "linear-gradient(135deg, #080c0c, #0d1a1a, #080c0c)",
         borderBottom: "1px solid rgba(0,155,155,0.2)",
       }}
@@ -256,7 +257,7 @@ const RecordBar = () => {
       </div>
 
       {/* CENTER — Station Info */}
-      <div className="flex-1 px-6 min-w-0">
+      <div className={`flex-1 px-6 ${inline ? "min-w-[220px]" : "min-w-0"}`}>
         <div
           className="font-dancing font-bold leading-tight"
           style={{

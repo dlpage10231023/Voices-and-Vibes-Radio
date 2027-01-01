@@ -31,16 +31,16 @@ const BookSpotlight = () => {
           Therapeutic children's books by Doreatha Page — available on Amazon and Barnes & Noble.
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-12">
           {books.map((book) => (
             <a
               key={book.title}
               href={book.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-card border border-primary/10 flex gap-6 p-6 no-underline hover:border-primary hover:-translate-y-[3px] transition-all group"
+              className="bg-card border border-primary/10 flex gap-4 p-4 no-underline hover:border-primary hover:-translate-y-[3px] transition-all group"
             >
-              <div className="w-[85px] shrink-0 aspect-[2/3] bg-gradient-to-br from-primary/80 to-[#003333] flex items-center justify-center text-[2.2rem] relative overflow-hidden">
+              <div className="w-[56px] shrink-0 aspect-[2/3] self-start bg-gradient-to-br from-primary/80 to-[#003333] flex items-center justify-center text-[1.5rem] relative overflow-hidden">
                 {book.emoji}
                 <div className="absolute inset-0" style={{
                   background: 'repeating-linear-gradient(45deg, transparent, transparent 8px, rgba(255,255,255,0.03) 8px, rgba(255,255,255,0.03) 9px)'
@@ -49,10 +49,10 @@ const BookSpotlight = () => {
               <div className="flex flex-col justify-between">
                 <div>
                   <div className="text-[10px] tracking-[0.2em] uppercase text-primary mb-2 font-bold">By Doreatha Page</div>
-                  <div className="font-dancing text-[1.4rem] text-foreground mb-2 leading-[1.2]">{book.title}</div>
+                  <div className="font-dancing text-[1.15rem] text-foreground mb-2 leading-[1.2]">{book.title}</div>
                   <div className="text-[11px] text-muted tracking-[0.05em] mb-4">Available on Amazon & Barnes & Noble</div>
                 </div>
-                <div className="inline-block bg-secondary text-secondary-foreground px-[18px] py-2 text-[11px] font-bold tracking-[0.1em] uppercase hover:brightness-110 transition-all w-fit">
+                <div className="inline-block bg-secondary text-secondary-foreground px-3 py-1.5 text-[10px] font-bold tracking-[0.1em] uppercase hover:brightness-110 transition-all w-fit">
                   Visit Website ↗
                 </div>
               </div>

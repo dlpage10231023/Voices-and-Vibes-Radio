@@ -18,6 +18,11 @@ import AdminNewArtist from "./pages/AdminNewArtist.tsx";
 import AdminNewArtistCard from "./pages/admin/NewArtist";
 import Studios from "./pages/Studios.tsx";
 import Listen from "./pages/Listen.tsx";
+import StationMusic from "./pages/StationMusic.tsx";
+import GospelSundayPage from "./pages/GospelSundayPage.tsx";
+import Artists from "./pages/Artists.tsx";
+import HealingStories from "./pages/HealingStories.tsx";
+import ContactPage from "./pages/ContactPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const SplashGate = () => {
@@ -46,6 +51,11 @@ const App = () => (
               <Route path="/admin/new-artist" element={<AdminNewArtistCard />} />
               <Route path="/studios" element={<Studios />} />
               <Route path="/listen" element={<Listen />} />
+              <Route path="/station-music" element={<StationMusic />} />
+              <Route path="/gospel-sunday" element={<GospelSundayPage />} />
+              <Route path="/artists" element={<Artists />} />
+              <Route path="/healing-stories" element={<HealingStories />} />
+              <Route path="/contact" element={<ContactPage />} />
               <Route path="/:day" element={<DayPage />} />
               <Route path="*" element={<NotFound />} />
             </Routes>

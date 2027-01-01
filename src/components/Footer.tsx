@@ -7,9 +7,9 @@ type FooterLink = { label: string; href: string; external?: boolean };
 const links: FooterLink[] = [
   { label: "About", href: "#about" },
   { label: "Schedule", href: "#schedule" },
-  { label: "Gospel Sunday", href: "#gospel" },
+  { label: "Gospel Sunday", href: "/gospel-sunday" },
   { label: "Books", href: "#books" },
-  { label: "Contact", href: "#contact" },
+  { label: "Connect with Us", href: "/contact" },
   { label: "New Artist", href: "/new-artist" },
   { label: "Artist Player", href: "/artist-player" },
   { label: "Studios", href: "/studios" },
