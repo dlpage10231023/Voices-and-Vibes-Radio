@@ -3,7 +3,13 @@ import { supabase } from "@/integrations/supabase/client";
 import AdminCommercials from "@/components/AdminCommercials";
 import { toast } from "sonner";
 
-import { ADMIN_PW } from "@/lib/adminAuth";
+import {
+  AdminSessionExpired,
+  addSpotlightTrack,
+  deleteSpotlightTrack,
+  hasSpotlightSession,
+  signInSpotlightAdmin,
+} from "@/lib/spotlightAdmin";
 
 interface Spotlight {
   id: string;
@@ -39,24 +45,29 @@ const Skel = () => (
 
 const PasswordGate = ({ onAuth }: { onAuth: () => void }) => {
   const [pw, setPw] = useState("");
-  const [err, setErr] = useState(false);
-  const submit = () => {
-    if (pw === ADMIN_PW) { sessionStorage.setItem("vv_admin", "1"); onAuth(); } else setErr(true);
+  const [err, setErr] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const submit = async () => {
+    if (busy || !pw) return;
+    setBusy(true);
+    const message = await signInSpotlightAdmin(pw);
+    setBusy(false);
+    if (message) setErr(message); else onAuth();
   };
   return (
     <div className="min-h-screen flex items-center justify-center" style={{ background: "#0a0a0a" }}>
       <div style={{ background: "#1a1a1a", border: "1px solid rgba(0,155,155,0.3)", padding: "2rem", maxWidth: 360, width: "100%" }}>
         <div className="font-montserrat font-bold text-[11px] tracking-[0.2em] uppercase mb-4" style={{ color: "#009B9B" }}>🔒 Admin Access</div>
-        <input type="password" value={pw} onChange={(e) => { setPw(e.target.value); setErr(false); }} onKeyDown={(e) => e.key === "Enter" && submit()} placeholder="Enter password" className="w-full font-montserrat text-[12px] text-white outline-none mb-3" style={{ background: "rgba(0,155,155,0.05)", border: `1px solid ${err ? "rgba(232,98,74,0.6)" : "rgba(0,155,155,0.2)"}`, padding: "10px 12px" }} />
-        {err && <div className="font-montserrat text-[10px] mb-2" style={{ color: "#E8624A" }}>Wrong password</div>}
-        <button onClick={submit} className="w-full font-montserrat font-bold text-[11px] tracking-[0.15em] uppercase cursor-pointer" style={{ background: "#009B9B", color: "#0a0a0a", border: "none", padding: "10px" }}>Enter</button>
+        <input type="password" value={pw} onChange={(e) => { setPw(e.target.value); setErr(null); }} onKeyDown={(e) => e.key === "Enter" && submit()} placeholder="Enter password" className="w-full font-montserrat text-[12px] text-white outline-none mb-3" style={{ background: "rgba(0,155,155,0.05)", border: `1px solid ${err ? "rgba(232,98,74,0.6)" : "rgba(0,155,155,0.2)"}`, padding: "10px 12px" }} />
+        {err && <div className="font-montserrat text-[10px] mb-2" style={{ color: "#E8624A" }}>{err}</div>}
+        <button onClick={submit} disabled={busy} className="w-full font-montserrat font-bold text-[11px] tracking-[0.15em] uppercase cursor-pointer disabled:opacity-40" style={{ background: "#009B9B", color: "#0a0a0a", border: "none", padding: "10px" }}>{busy ? "Checking…" : "Enter"}</button>
       </div>
     </div>
   );
 };
 
 const AdminSpotlight = () => {
-  const [authed, setAuthed] = useState(sessionStorage.getItem("vv_admin") === "1");
+  const [authed, setAuthed] = useState(hasSpotlightSession());
   const [tracks, setTracks] = useState<Spotlight[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -93,11 +104,19 @@ const AdminSpotlight = () => {
 
   useEffect(() => { if (authed) fetchAll(); }, [authed, fetchAll]);
 
+  // A rejected session sends the person back to the password screen.
+  const handleWriteError = (e: unknown) => {
+    if (e instanceof AdminSessionExpired) { t("🔒 Please enter the admin password again"); setAuthed(false); }
+    else t(`❌ ${e instanceof Error ? e.message : "Something went wrong."}`);
+  };
+
   const deleteSpotlight = async (id: string) => {
-    await supabase.from("artist_spotlight").delete().eq("id", id);
     setDeleteId(null);
-    t("Deleted.");
-    fetchAll();
+    try {
+      await deleteSpotlightTrack(id);
+      t("Deleted.");
+      fetchAll();
+    } catch (e) { handleWriteError(e); }
   };
 
   const uploadAudio = async (file: File) => {
@@ -133,18 +152,17 @@ const AdminSpotlight = () => {
 
   const saveTrack = async () => {
     if (!fArtist || !fTitle) { t("⚠️ Please fill in artist name and track title"); return; }
-    const nextOrder = tracks.length > 0 ? Math.max(...tracks.map(t => t.sort_order)) + 1 : 0;
-    await supabase.from("artist_spotlight").insert({
-      status: "live",
-      artist: fArtist,
-      title: fTitle,
-      album: fAlbum || null,
-      year: fYear || null,
-      featured_week: fWeek || null,
-      audio_url: audioUrl,
-      image_url: imageUrl,
-      sort_order: nextOrder,
-    });
+    try {
+      await addSpotlightTrack({
+        artist: fArtist,
+        title: fTitle,
+        album: fAlbum || null,
+        year: fYear || null,
+        featured_week: fWeek || null,
+        audio_url: audioUrl,
+        image_url: imageUrl,
+      });
+    } catch (e) { handleWriteError(e); return; }
     t("✅ Track added to rotation!");
     setFArtist(""); setFTitle(""); setFAlbum(""); setFYear(""); setFWeek("");
     setAudioUrl(null); setImageUrl(null); setImgPreview(null); setShowForm(false);

@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798846162170,
+      "tag": "0000_admin_sign_in_attempts",
+      "breakpoints": true
+    }
+  ]
+}
