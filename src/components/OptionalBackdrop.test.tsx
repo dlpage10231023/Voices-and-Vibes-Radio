@@ -12,7 +12,7 @@ describe("optional owner backdrops", () => {
     fireEvent.error(image);
     expect(image.className).toContain("opacity-0");
     fireEvent.load(image);
-    expect(image.className).toContain("opacity-40");
+    expect(image.className).toContain("opacity-80");
   });
 
   it("retains the loaded still when Saturday's video fails", () => {
@@ -21,10 +21,10 @@ describe("optional owner backdrops", () => {
     const video = container.querySelector("video")!;
     fireEvent.load(image);
     fireEvent.loadedData(video);
-    expect(video.className).toContain("opacity-40");
+    expect(video.className).toContain("opacity-80");
     fireEvent.error(video);
     expect(video.className).toContain("opacity-0");
-    expect(image.className).toContain("opacity-40");
+    expect(image.className).toContain("opacity-80");
     expect(video.muted).toBe(true);
     expect(video.autoplay).toBe(true);
     expect(video.loop).toBe(true);

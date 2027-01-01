@@ -11,6 +11,7 @@ const headingClass =
   "font-montserrat text-[clamp(1.2rem,2vw,1.5rem)] font-black text-foreground tracking-tight uppercase leading-tight";
 const scriptClass =
   "font-dancing text-[1.4em] font-bold normal-case text-secondary tracking-normal";
+const legible = "text-legible";
 const linkClass =
   "text-[11px] font-bold tracking-[0.12em] uppercase text-primary no-underline hover:text-secondary transition-colors w-fit";
 
@@ -70,11 +71,11 @@ const HomeDoorways = () => {
                 <span className="block w-5 h-0.5 bg-primary" />
                 Youth Book Spotlight
               </div>
-              <h2 className={headingClass}>
+              <h2 className={`${headingClass} ${legible}`}>
                 Healing Stories for <span className={scriptClass}>Young Hearts</span>
               </h2>
             </div>
-            <Link to="/healing-stories" className={linkClass}>
+            <Link to="/healing-stories" className={`${linkClass} ${legible}`}>
               Visit Healing Stories →
             </Link>
           </div>

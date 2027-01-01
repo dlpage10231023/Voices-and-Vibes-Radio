@@ -28,6 +28,7 @@ const WeeklySchedule = () => {
           const day = scheduleData[slug];
           const isCurrent = slug === currentDay;
           const isCoral = coralAccentDays.includes(slug);
+          const hasBackdrop = slug === "sunday" || slug === "saturday";
 
           return (
             <Link
@@ -66,17 +67,17 @@ const WeeklySchedule = () => {
                 {day.name}
               </div>
 
-              <div className="font-dancing text-[2rem] font-bold text-foreground mb-1 leading-[1.1]">
+              <div className={`font-dancing text-[2rem] font-bold text-foreground mb-1 leading-[1.1] ${hasBackdrop ? "text-legible" : ""}`}>
                 {day.theme}
               </div>
 
               <div className={`text-[11px] tracking-[0.12em] uppercase font-semibold mb-3 ${
                 isCoral ? 'text-secondary' : 'text-primary'
-              }`}>
+              } ${hasBackdrop ? "text-legible" : ""}`}>
                 {day.emoji} {day.theme.split(' ').slice(0, -1).join(' ') || day.theme}
               </div>
 
-              <div className="text-[13px] text-muted leading-[1.7]">
+              <div className={`text-[13px] text-muted leading-[1.7] ${hasBackdrop ? "text-legible" : ""}`}>
                 {day.description}
               </div>
             </Link>
